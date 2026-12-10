@@ -57,21 +57,21 @@ class FuncPlugin:
             func_code: str = node.get("func", "")
             if func_code:
                 js_file: Path = node_dir / f"{node_id}.js"
-                js_file.write_text(func_code, encoding="utf-8")
+                js_file.write_text(func_code, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.js")
 
             # Extract initialize code if present
             initialize_code: str = node.get("initialize", "")
             if initialize_code:
                 init_file: Path = node_dir / f"{node_id}.initialize.js"
-                init_file.write_text(initialize_code, encoding="utf-8")
+                init_file.write_text(initialize_code, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.initialize.js")
 
             # Extract finalize code if present
             finalize_code: str = node.get("finalize", "")
             if finalize_code:
                 final_file: Path = node_dir / f"{node_id}.finalize.js"
-                final_file.write_text(finalize_code, encoding="utf-8")
+                final_file.write_text(finalize_code, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.finalize.js")
 
             return created_files

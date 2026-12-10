@@ -128,7 +128,7 @@ class TemplatePlugin:
             if template_content:
                 extension: str = self._get_template_extension(node)
                 template_file: Path = node_dir / f"{node_id}{extension}"
-                template_file.write_text(template_content, encoding="utf-8")
+                template_file.write_text(template_content, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}{extension}")
 
             return created_files

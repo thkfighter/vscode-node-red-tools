@@ -194,7 +194,7 @@ def _explode_single_node(
             json.dumps(
                 node_json, separators=(",", ":"), ensure_ascii=False, quote_keys=True
             )
-            + "\n", encoding="utf-8"
+            + "\n", encoding="utf-8", newline="\n"
         )
         # Base .json is created internally, not by a plugin
         plugin_files_map["internal"] = [f"{node_id}.json"]

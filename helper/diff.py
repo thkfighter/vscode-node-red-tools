@@ -177,7 +177,7 @@ def prepare_source_for_diff(
             json.dumps(
                 flow_data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
             )
-            + "\n", encoding="utf-8"
+            + "\n", encoding="utf-8", newline="\n"
         )
 
         # Explode to temp directory

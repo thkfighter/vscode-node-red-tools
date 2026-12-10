@@ -44,7 +44,7 @@ class InfoPlugin:
 
             if info_content:
                 md_file: Path = node_dir / f"{node_id}.md"
-                md_file.write_text(info_content, encoding="utf-8")
+                md_file.write_text(info_content, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.md")
 
             return created_files

@@ -192,7 +192,7 @@ class ActionPlugin:
             def_code: str = action_data["def_code"]
             def_file: Path = node_dir / f"{node_id}.def.js"
             # Add export default on separate line (can't export default const in one line)
-            def_file.write_text(f"{def_code}\nexport default actionDef;\n", encoding="utf-8")
+            def_file.write_text(f"{def_code}\nexport default actionDef;\n", encoding="utf-8", newline="\n")
             created_files.append(f"{node_id}.def.js")
 
             # Write execute file if it exists
@@ -211,7 +211,7 @@ class ActionPlugin:
                     )
 
                     execute_file: Path = node_dir / f"{node_id}.execute.js"
-                    execute_file.write_text(execute_func + "\n", encoding="utf-8")
+                    execute_file.write_text(execute_func + "\n", encoding="utf-8", newline="\n")
                     created_files.append(f"{node_id}.execute.js")
 
             return created_files

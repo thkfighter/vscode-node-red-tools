@@ -220,7 +220,7 @@ def benchmark_command(
                         ensure_ascii=False,
                         quote_keys=True,
                     )
-                    + "\n", encoding="utf-8"
+                    + "\n", encoding="utf-8", newline="\n"
                 )
 
                 # Benchmark explode
@@ -347,7 +347,7 @@ def verify_flows(
                     ensure_ascii=False,
                     quote_keys=True,
                 )
-                + "\n", encoding="utf-8"
+                + "\n", encoding="utf-8", newline="\n"
             )
 
             # Step 1: Explode (pass pre-loaded plugins)

@@ -56,7 +56,7 @@ def new_plugin_command(
         plugin_code = _generate_plugin_template(class_name, plugin_type, priority)
 
         # Write file
-        output_path.write_text(plugin_code, encoding="utf-8")
+        output_path.write_text(plugin_code, encoding="utf-8", newline="\n")
 
         log_success(f"Created plugin: {output_path}")
         log_info(f"  Class name: {class_name}")

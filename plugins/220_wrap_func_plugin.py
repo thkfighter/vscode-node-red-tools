@@ -80,7 +80,7 @@ class WrapFuncPlugin:
                     f"}}\n"
                 )
                 wrapped_file: Path = node_dir / f"{node_id}.wrapped.js"
-                wrapped_file.write_text(wrapped_func, encoding="utf-8")
+                wrapped_file.write_text(wrapped_func, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.wrapped.js")
 
             # Wrap initialize code if present
@@ -93,7 +93,7 @@ class WrapFuncPlugin:
                     f"}}\n"
                 )
                 init_file: Path = node_dir / f"{node_id}.initialize.js"
-                init_file.write_text(wrapped_init, encoding="utf-8")
+                init_file.write_text(wrapped_init, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.initialize.js")
 
             # Wrap finalize code if present
@@ -106,7 +106,7 @@ class WrapFuncPlugin:
                     f"}}\n"
                 )
                 final_file: Path = node_dir / f"{node_id}.finalize.js"
-                final_file.write_text(wrapped_final, encoding="utf-8")
+                final_file.write_text(wrapped_final, encoding="utf-8", newline="\n")
                 created_files.append(f"{node_id}.finalize.js")
 
             return created_files

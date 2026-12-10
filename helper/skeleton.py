@@ -152,4 +152,4 @@ def save_skeleton(src_dir: Path, skeleton_data: List[dict]) -> None:
     skeleton_json = json.dumps(
         skeleton_data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
     )
-    skeleton_file.write_text(skeleton_json + "\n", encoding="utf-8")
+    skeleton_file.write_text(skeleton_json + "\n", encoding="utf-8", newline="\n")

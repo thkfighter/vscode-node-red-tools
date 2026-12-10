@@ -108,7 +108,7 @@ class GlobalFunctionPlugin:
 
             # Write to file (prettier will format in post-explode)
             func_file: Path = node_dir / f"{node_id}.function.js"
-            func_file.write_text(func_code + "\n", encoding="utf-8")
+            func_file.write_text(func_code + "\n", encoding="utf-8", newline="\n")
             created_files.append(f"{node_id}.function.js")
 
             return created_files

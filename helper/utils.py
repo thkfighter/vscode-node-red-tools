@@ -350,7 +350,7 @@ def write_compact_json(path: Path, data: Any) -> None:
     json_str = json.dumps(
         data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
     )
-    path.write_text(json_str + "\n", encoding="utf-8")
+    path.write_text(json_str + "\n", encoding="utf-8", newline="\n")
 
 
 def read_json(path: Path) -> Any:

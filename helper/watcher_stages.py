@@ -85,7 +85,7 @@ def _run_pre_explode_download_stage(
         flows_modified = original_flow != modified_flow
 
         # Write modified flows
-        watch_config.flows_file.write_text(modified_flow + "\n", encoding="utf-8")
+        watch_config.flows_file.write_text(modified_flow + "\n", encoding="utf-8", newline="\n")
 
         # Upload if any pre-explode plugin modified flows (don't count - automated)
         if flows_modified:
