@@ -41,7 +41,7 @@ class AuthConfig:
 def _read_token_file(path: Path) -> Optional[str]:
     try:
         if path.exists():
-            token = path.read_text().strip()
+            token = path.read_text(encoding="utf-8").strip()
             if token:
                 log_info(f"Loaded token from: {path}")
                 return token

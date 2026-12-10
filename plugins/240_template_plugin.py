@@ -128,7 +128,7 @@ class TemplatePlugin:
             if template_content:
                 extension: str = self._get_template_extension(node)
                 template_file: Path = node_dir / f"{node_id}{extension}"
-                template_file.write_text(template_content)
+                template_file.write_text(template_content, encoding="utf-8")
                 created_files.append(f"{node_id}{extension}")
 
             return created_files
@@ -172,7 +172,7 @@ class TemplatePlugin:
 
         # Read template content if found
         if template_file and template_file.exists():
-            data[content_field] = template_file.read_text()
+            data[content_field] = template_file.read_text(encoding="utf-8")
         elif skeleton and node_type:
             # No file found - preserve field position with empty string
             expected_field: str = self._get_content_field(node_type)

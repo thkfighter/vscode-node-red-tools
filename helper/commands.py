@@ -55,7 +55,7 @@ def stats_command(
         # Flow statistics
         if flows_path.exists():
             log_info(f"\nFlows file: {flows_path}")
-            with open(flows_path, "r") as f:
+            with open(flows_path, "r", encoding="utf-8") as f:
                 flow_data: List[Dict[str, Any]] = json.load(f)
 
             # Count node types
@@ -195,7 +195,7 @@ def benchmark_command(
         log_info(f"Benchmarking with {iterations} iterations...")
 
         # Load original flows once
-        with open(flows_path, "r") as f:
+        with open(flows_path, "r", encoding="utf-8") as f:
             original_flows = json.load(f)
 
         log_info(f"Flow size: {len(original_flows)} nodes")
@@ -220,7 +220,7 @@ def benchmark_command(
                         ensure_ascii=False,
                         quote_keys=True,
                     )
-                    + "\n"
+                    + "\n", encoding="utf-8"
                 )
 
                 # Benchmark explode
@@ -330,7 +330,7 @@ def verify_flows(
             )
             return FILE_NOT_FOUND
 
-        with open(flows_path, "r") as f:
+        with open(flows_path, "r", encoding="utf-8") as f:
             original_flows = json.load(f)
 
         # Create temp directory for verification
@@ -347,7 +347,7 @@ def verify_flows(
                     ensure_ascii=False,
                     quote_keys=True,
                 )
-                + "\n"
+                + "\n", encoding="utf-8"
             )
 
             # Step 1: Explode (pass pre-loaded plugins)
@@ -375,7 +375,7 @@ def verify_flows(
 
             # Step 3: Compare
             log_info("Step 3: Comparing original vs rebuilt...")
-            with open(temp_flows, "r") as f:
+            with open(temp_flows, "r", encoding="utf-8") as f:
                 rebuilt_flows: List[Dict[str, Any]] = json.load(f)
 
             # Serialize both with same settings to check field order AND content

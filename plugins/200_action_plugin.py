@@ -192,7 +192,7 @@ class ActionPlugin:
             def_code: str = action_data["def_code"]
             def_file: Path = node_dir / f"{node_id}.def.js"
             # Add export default on separate line (can't export default const in one line)
-            def_file.write_text(f"{def_code}\nexport default actionDef;\n")
+            def_file.write_text(f"{def_code}\nexport default actionDef;\n", encoding="utf-8")
             created_files.append(f"{node_id}.def.js")
 
             # Write execute file if it exists
@@ -211,7 +211,7 @@ class ActionPlugin:
                     )
 
                     execute_file: Path = node_dir / f"{node_id}.execute.js"
-                    execute_file.write_text(execute_func + "\n")
+                    execute_file.write_text(execute_func + "\n", encoding="utf-8")
                     created_files.append(f"{node_id}.execute.js")
 
             return created_files
@@ -232,7 +232,7 @@ class ActionPlugin:
         if not def_file.exists():
             return {}
 
-        def_code: str = def_file.read_text()
+        def_code: str = def_file.read_text(encoding="utf-8")
         # Strip export default line if present
         def_code = re.sub(
             r"^\s*export\s+default\s+actionDef;\s*$", "", def_code, flags=re.MULTILINE
@@ -252,7 +252,7 @@ class ActionPlugin:
 
         # If execute file exists, insert it into definition
         if execute_file.exists():
-            execute_code: str = execute_file.read_text()
+            execute_code: str = execute_file.read_text(encoding="utf-8")
             # Strip export default if present
             execute_code = re.sub(
                 r"^export\s+default\s+", "", execute_code, flags=re.MULTILINE

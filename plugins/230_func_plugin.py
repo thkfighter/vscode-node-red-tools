@@ -57,21 +57,21 @@ class FuncPlugin:
             func_code: str = node.get("func", "")
             if func_code:
                 js_file: Path = node_dir / f"{node_id}.js"
-                js_file.write_text(func_code)
+                js_file.write_text(func_code, encoding="utf-8")
                 created_files.append(f"{node_id}.js")
 
             # Extract initialize code if present
             initialize_code: str = node.get("initialize", "")
             if initialize_code:
                 init_file: Path = node_dir / f"{node_id}.initialize.js"
-                init_file.write_text(initialize_code)
+                init_file.write_text(initialize_code, encoding="utf-8")
                 created_files.append(f"{node_id}.initialize.js")
 
             # Extract finalize code if present
             finalize_code: str = node.get("finalize", "")
             if finalize_code:
                 final_file: Path = node_dir / f"{node_id}.finalize.js"
-                final_file.write_text(finalize_code)
+                final_file.write_text(finalize_code, encoding="utf-8")
                 created_files.append(f"{node_id}.finalize.js")
 
             return created_files
@@ -89,12 +89,12 @@ class FuncPlugin:
         # Rebuild main func code
         js_file: Path = node_dir / f"{node_id}.js"
         if js_file.exists():
-            data["func"] = js_file.read_text()
+            data["func"] = js_file.read_text(encoding="utf-8")
 
         # Rebuild initialize code
         init_file: Path = node_dir / f"{node_id}.initialize.js"
         if init_file.exists():
-            data["initialize"] = init_file.read_text()
+            data["initialize"] = init_file.read_text(encoding="utf-8")
         elif skeleton and "initialize" in skeleton:
             # Skeleton has initialize field - preserve position with empty string
             data["initialize"] = ""
@@ -102,7 +102,7 @@ class FuncPlugin:
         # Rebuild finalize code
         final_file: Path = node_dir / f"{node_id}.finalize.js"
         if final_file.exists():
-            data["finalize"] = final_file.read_text()
+            data["finalize"] = final_file.read_text(encoding="utf-8")
         elif skeleton and "finalize" in skeleton:
             # Skeleton has finalize field - preserve position with empty string
             data["finalize"] = ""

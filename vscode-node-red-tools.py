@@ -26,6 +26,11 @@ import sys
 from pathlib import Path
 from typing import Optional, Dict, Any, Tuple, List
 
+# Avoid UnicodeEncodeError for log symbols (→, ✓) on non-UTF-8 consoles/pipes (e.g. Windows cp1252)
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
+
 # Import from helper modules
 from helper import (
     # Logging

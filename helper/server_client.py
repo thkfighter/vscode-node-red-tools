@@ -287,7 +287,7 @@ class ServerClient:
                 _json.dumps(
                     flows, separators=(",", ":"), ensure_ascii=False, quote_keys=True
                 )
-                + "\n"
+                + "\n", encoding="utf-8"
             )
         except Exception as e:
             self.error_count += 1

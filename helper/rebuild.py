@@ -500,7 +500,7 @@ def rebuild_flows(
         flows_json = json.dumps(
             rebuilt_nodes, separators=(",", ":"), ensure_ascii=False, quote_keys=True
         )
-        flows_path.write_text(flows_json + "\n")
+        flows_path.write_text(flows_json + "\n", encoding="utf-8")
 
         # STAGE 3: Run post-rebuild plugins (with its own progress context)
         if post_rebuild_plugins:

@@ -122,12 +122,12 @@ def load_skeleton(
         log_warning(f"Skeleton file not found: {skeleton_file}")
         if flows_path and flows_path.exists():
             log_info(f"Using {flows_path} as skeleton fallback")
-            with open(flows_path, "r") as f:
+            with open(flows_path, "r", encoding="utf-8") as f:
                 skeleton_data = json.load(f)
         else:
             raise FileNotFoundError(f"Neither skeleton file nor flows.json found")
     else:
-        with open(skeleton_file, "r") as f:
+        with open(skeleton_file, "r", encoding="utf-8") as f:
             skeleton_data = json.load(f)
 
     # Build skeleton map for O(1) lookup
@@ -152,4 +152,4 @@ def save_skeleton(src_dir: Path, skeleton_data: List[dict]) -> None:
     skeleton_json = json.dumps(
         skeleton_data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
     )
-    skeleton_file.write_text(skeleton_json + "\n")
+    skeleton_file.write_text(skeleton_json + "\n", encoding="utf-8")

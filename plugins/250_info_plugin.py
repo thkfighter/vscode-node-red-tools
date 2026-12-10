@@ -44,7 +44,7 @@ class InfoPlugin:
 
             if info_content:
                 md_file: Path = node_dir / f"{node_id}.md"
-                md_file.write_text(info_content)
+                md_file.write_text(info_content, encoding="utf-8")
                 created_files.append(f"{node_id}.md")
 
             return created_files
@@ -61,7 +61,7 @@ class InfoPlugin:
 
         md_file: Path = node_dir / f"{node_id}.md"
         if md_file.exists():
-            data["info"] = md_file.read_text()
+            data["info"] = md_file.read_text(encoding="utf-8")
         elif skeleton and "info" in skeleton:
             # Skeleton has info field - preserve position with empty string
             data["info"] = ""

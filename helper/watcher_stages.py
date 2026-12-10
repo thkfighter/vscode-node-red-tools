@@ -62,7 +62,7 @@ def _run_pre_explode_download_stage(
 
     if pre_explode_plugins:
         # Load flows
-        with open(watch_config.flows_file, "r") as f:
+        with open(watch_config.flows_file, "r", encoding="utf-8") as f:
             flow_data = json.load(f)
 
         # Save original for comparison
@@ -85,7 +85,7 @@ def _run_pre_explode_download_stage(
         flows_modified = original_flow != modified_flow
 
         # Write modified flows
-        watch_config.flows_file.write_text(modified_flow + "\n")
+        watch_config.flows_file.write_text(modified_flow + "\n", encoding="utf-8")
 
         # Upload if any pre-explode plugin modified flows (don't count - automated)
         if flows_modified:
@@ -122,7 +122,7 @@ def _run_explode_download_stage(
     watch_config.pause_watching = True
     try:
         # Load flows (modified by pre-explode stage)
-        with open(watch_config.flows_file, "r") as f:
+        with open(watch_config.flows_file, "r", encoding="utf-8") as f:
             flow_data = json.load(f)
 
         # Get explode plugins from dict
@@ -341,7 +341,7 @@ def rebuild_and_deploy(watch_config: WatchConfig) -> bool:
 
     # Deploy
     sc = getattr(watch_config, "server_client", None)
-    if not sc or not sc.deploy_flows(json.loads(watch_config.flows_file.read_text())):
+    if not sc or not sc.deploy_flows(json.loads(watch_config.flows_file.read_text(encoding="utf-8"))):
         return False
 
     # File watcher state will be cleared automatically by pause_watching setter

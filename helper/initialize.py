@@ -42,7 +42,7 @@ def initialize_system(args):
         config_file = Path(config_path)
         if config_file.exists():
             try:
-                with open(config_file, "r") as f:
+                with open(config_file, "r", encoding="utf-8") as f:
                     config = json.load(f)
                 log_info(f"Using config from: {config_file}")
                 config["_config_path"] = str(config_file.resolve())
@@ -63,7 +63,7 @@ def initialize_system(args):
         for config_file in search_paths:
             if config_file.exists():
                 try:
-                    with open(config_file, "r") as f:
+                    with open(config_file, "r", encoding="utf-8") as f:
                         config = json.load(f)
                     log_info(f"Using config from: {config_file}")
                     config["_config_path"] = str(config_file.resolve())

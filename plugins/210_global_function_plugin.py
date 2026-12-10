@@ -108,7 +108,7 @@ class GlobalFunctionPlugin:
 
             # Write to file (prettier will format in post-explode)
             func_file: Path = node_dir / f"{node_id}.function.js"
-            func_file.write_text(func_code + "\n")
+            func_file.write_text(func_code + "\n", encoding="utf-8")
             created_files.append(f"{node_id}.function.js")
 
             return created_files
@@ -128,7 +128,7 @@ class GlobalFunctionPlugin:
         if not func_file.exists():
             return {}
 
-        func_code: str = func_file.read_text()
+        func_code: str = func_file.read_text(encoding="utf-8")
         # Strip export default if present
         func_code = re.sub(r"^export\s+default\s+", "", func_code, flags=re.MULTILINE)
 

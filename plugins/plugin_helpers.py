@@ -124,6 +124,8 @@ def run_prettier(filepath: Path) -> bool:
             cwd=Path.cwd(),
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=True,
             timeout=SUBPROCESS_TIMEOUT,
             shell=(os.name == "nt"),  # Windows needs a shell to resolve npx.cmd
@@ -228,6 +230,8 @@ def run_prettier_parallel(
                 cwd=Path.cwd(),
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 check=True,
                 timeout=SUBPROCESS_TIMEOUT,
                 shell=(os.name == "nt"),  # Windows needs a shell to resolve npx.cmd
@@ -260,6 +264,8 @@ def run_prettier_parallel(
                 cwd=Path.cwd(),
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 check=True,
                 timeout=SUBPROCESS_TIMEOUT,
                 shell=(os.name == "nt"),  # Windows needs a shell to resolve npx.cmd

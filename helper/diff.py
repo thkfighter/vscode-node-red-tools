@@ -177,7 +177,7 @@ def prepare_source_for_diff(
             json.dumps(
                 flow_data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
             )
-            + "\n"
+            + "\n", encoding="utf-8"
         )
 
         # Explode to temp directory
@@ -213,10 +213,10 @@ def unified_diff_files(
     if not file_a.exists() or not file_b.exists():
         return []
 
-    with open(file_a, "r") as f:
+    with open(file_a, "r", encoding="utf-8") as f:
         a_lines = f.readlines()
 
-    with open(file_b, "r") as f:
+    with open(file_b, "r", encoding="utf-8") as f:
         b_lines = f.readlines()
 
     diff = difflib.unified_diff(
@@ -346,9 +346,9 @@ def _print_flows_diff(original_path: Path, rebuilt_path: Path) -> None:
         rebuilt_path: Path to rebuilt flows.json
     """
     try:
-        with open(original_path) as f:
+        with open(original_path, encoding="utf-8") as f:
             original = json.load(f)
-        with open(rebuilt_path) as f:
+        with open(rebuilt_path, encoding="utf-8") as f:
             rebuilt = json.load(f)
 
         # Format both as pretty JSON for readable diff

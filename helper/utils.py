@@ -350,7 +350,7 @@ def write_compact_json(path: Path, data: Any) -> None:
     json_str = json.dumps(
         data, separators=(",", ":"), ensure_ascii=False, quote_keys=True
     )
-    path.write_text(json_str + "\n")
+    path.write_text(json_str + "\n", encoding="utf-8")
 
 
 def read_json(path: Path) -> Any:
@@ -365,7 +365,7 @@ def read_json(path: Path) -> Any:
     Example:
         data = read_json(Path("flows.json"))
     """
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -407,7 +407,7 @@ def read_json_with_size_limit(path: Path, max_size: int = MAX_FLOWS_FILE_SIZE) -
             f"This limit prevents memory exhaustion from huge files."
         )
 
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 

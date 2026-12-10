@@ -294,7 +294,7 @@ def handle_command(watch_config: WatchConfig, command: str) -> None:
         if result == SUCCESS:
             if sc:
                 try:
-                    sc.deploy_flows(json.loads(watch_config.flows_file.read_text()))
+                    sc.deploy_flows(json.loads(watch_config.flows_file.read_text(encoding="utf-8")))
                 except Exception as e:
                     log_error(f"Upload failed: {e}", code=SERVER_CONNECTION_ERROR)
                     return
@@ -307,7 +307,7 @@ def handle_command(watch_config: WatchConfig, command: str) -> None:
     if command in {"c", "check"}:
         log_info("Manual check triggered...")
         try:
-            original = json.loads(watch_config.flows_file.read_text())
+            original = json.loads(watch_config.flows_file.read_text(encoding="utf-8"))
         except Exception:
             log_error("Failed to read flows file for comparison", code=FILE_INVALID)
             return
@@ -321,7 +321,7 @@ def handle_command(watch_config: WatchConfig, command: str) -> None:
             log_error("Rebuild failed", code=REBUILD_ERROR)
             return
         try:
-            rebuilt = json.loads(watch_config.flows_file.read_text())
+            rebuilt = json.loads(watch_config.flows_file.read_text(encoding="utf-8"))
         except Exception:
             log_error(
                 "Failed to read rebuilt flows file for comparison", code=FILE_INVALID
@@ -331,7 +331,7 @@ def handle_command(watch_config: WatchConfig, command: str) -> None:
             log_info("Changes detected, uploading...")
             if sc:
                 try:
-                    sc.deploy_flows(json.loads(watch_config.flows_file.read_text()))
+                    sc.deploy_flows(json.loads(watch_config.flows_file.read_text(encoding="utf-8")))
                 except Exception as e:
                     log_error(f"Upload failed: {e}", code=SERVER_CONNECTION_ERROR)
                     return
